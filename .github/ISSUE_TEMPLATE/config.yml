@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/naulonapp/naulon-zotero/security/advisories/new
+    about: Report it privately here, never as a public issue. SECURITY.md has the scope and what to expect.
+  - name: A problem with your naulon account, credits or a draft
+    url: https://naulon.app/docs
+    about: The plugin only asks naulon. Account, billing and Manuscripts questions belong to naulon itself.

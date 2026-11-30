@@ -1,0 +1,54 @@
+name: A grade looks wrong
+description: The check graded a sentence in a way the paper does not bear out.
+labels: ["grade"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grades come from a model and some are wrong. Each report with the paper and the sentence is
+        something we can test against, so it helps.
+
+  - type: input
+    id: paper
+    attributes:
+      label: The paper's DOI or other ID
+      placeholder: 10.1371/journal.pone.0185809
+    validations:
+      required: true
+
+  - type: textarea
+    id: sentence
+    attributes:
+      label: Your sentence
+      description: Exactly as it was checked.
+    validations:
+      required: true
+
+  - type: textarea
+    id: passage
+    attributes:
+      label: The passage you pinned
+      description: Paste it, with its page.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: grade
+    attributes:
+      label: The grade it gave
+      options:
+        - Supports
+        - Partly supports
+        - Does not support
+        - Contradicts
+        - No grade
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why you think it is wrong
+      description: The words in the paper that say otherwise, if you have them.
+    validations:
+      required: true

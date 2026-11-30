@@ -1,0 +1,51 @@
+name: Bug report
+description: The plugin does something other than what its README says.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If this is a security issue, close this and
+        [report it privately](https://github.com/naulonapp/naulon-zotero/security/advisories/new) instead.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, including any message the naulon section or the popup showed.
+      placeholder: After Pin for naulon, the naulon section still showed no pins.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected instead
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a PDF filed under an item with a DOI
+        2. Select a passage and choose Pin for naulon
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: Plugin, Zotero and system versions
+      description: Tools > Plugins shows the plugin's version, Help > About Zotero shows Zotero's.
+      placeholder: naulon 0.1.1, Zotero 10.0.8, macOS 15
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Debug output
+      description: Optional. Help > Troubleshooting > Debug Output Logging, then the lines that start with "naulon:".
+      render: text

@@ -1,0 +1,42 @@
+name: Release
+
+# Builds the plugin for a version tag and attaches it to the GitHub Release. Zotero finds new versions
+# through releases/latest/download/updates.json, so the two asset names never change.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: The tag names the version manifest.json carries
+        run: node scripts/build.mjs --check-tag "${GITHUB_REF_NAME}"
+
+      - run: npm test
+
+      - name: Build the plugin
+        run: node scripts/build.mjs --out _release
+
+      # The release notes are the tag's own CHANGELOG section, written for the people who use the plugin.
+      - name: The tag has a CHANGELOG section
+        run: |
+          set -euo pipefail
+          awk -v tag="## ${GITHUB_REF_NAME}" '$0 == tag {f=1; next} /^## / {f=0} f' CHANGELOG.md > _release/notes.md
+          test -s _release/notes.md || { echo "CHANGELOG.md has no '## ${GITHUB_REF_NAME}' section." >&2; exit 1; }
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          body_path: _release/notes.md
+          files: |
+            _release/naulon-zotero.xpi
+            _release/updates.json

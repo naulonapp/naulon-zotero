@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../../docs/assets/naulon-lockup-dark.png">
-  <img src="../../docs/assets/naulon-lockup-light.png" alt="naulon" height="64">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/naulon-lockup-dark.png">
+  <img src="docs/naulon-lockup-light.png" alt="naulon" height="64">
 </picture>
 
 </div>
@@ -22,7 +22,7 @@ Works with Zotero 8, 9 and 10.
 
 ## Install
 
-1. Download `naulon-zotero.xpi` from the [latest release](https://github.com/naulonapp/naulon/releases/latest).
+1. Download `naulon-zotero.xpi` from the [latest release](https://github.com/naulonapp/naulon-zotero/releases/latest).
 2. In Zotero, open Tools > Plugins and drag the file onto the window.
 
 Zotero checks for new versions of the plugin itself.
@@ -35,7 +35,8 @@ Zotero checks for new versions of the plugin itself.
 2. Select the passage you cite and choose **Pin for naulon**. The plugin keeps it as a note under
    the item, with its page and its SHA-256.
 3. In the item's **naulon** section, write the sentence you cite the passage for and choose
-   **Check**.
+   **Check**. The paper's own words are shown under the grade. Grades come from a model and can be
+   wrong, and the words are there so you can judge for yourself.
 4. To keep a record, choose **Seal as lockfile**. naulon makes a private Manuscripts draft from the
    item's pinned sentences and seals it, keeping each sentence's grade. The section links to it.
 
@@ -44,7 +45,8 @@ Zotero when you allow it. The connection is kept in Zotero's password store.
 
 ## What it costs
 
-A check spends one research credit from your naulon account. Checking a sentence you already checked
+A check spends one research credit from your naulon account, and naulon's free plan includes
+research credits every month. Checking a sentence you already checked
 costs nothing, and sealing never charges for a sentence you already paid for. Because a check spends
 credits, naulon asks you to allow it for this app once: open **Connected apps** in naulon (Zotero's
 Settings > naulon has a button for it), find "naulon for Zotero", and allow checks. You can remove
@@ -66,14 +68,18 @@ the trash.
 ## Develop
 
 ```sh
-node --test plugins/zotero/test/*.test.mjs    # the plugin's own tests
-node scripts/zotero-xpi.mjs --tag v0.0.0 --out _release   # build the .xpi
+npm test         # the plugin's tests, the build and the repository's own checks
+npm run build    # writes _release/naulon-zotero.xpi and _release/updates.json
 ```
 
-To load the source into Zotero without building, create a file named `zotero@naulon.app` in your
-Zotero profile's `extensions` folder whose only content is the absolute path to `plugins/zotero`,
-then restart Zotero. Set `extensions.zotero.naulon.resource` in the Config Editor to point the
-plugin at another naulon.
+No dependencies to install: Node 22 or later and `zip` are enough.
+
+To load the source into Zotero without building, put a file named `zotero@naulon.app` in your Zotero
+profile's `extensions` folder whose only content is the absolute path to this folder. Delete the
+`extensions.lastAppBuildId` and `extensions.lastAppVersion` lines from the profile's `prefs.js` so
+Zotero looks at its extensions again, then start Zotero. Set `extensions.zotero.naulon.resource` in
+the Config Editor to point the plugin at another naulon.
 
 The code is in `content/`: `plugin.mjs` is everything that touches Zotero, and `pin.mjs`,
 `oauth.mjs`, `client.mjs` and `manuscript.mjs` hold the rules, each tested without Zotero.
+`CONTRIBUTING.md` covers commits and releases.
